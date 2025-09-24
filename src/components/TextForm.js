@@ -34,7 +34,7 @@ export default function TextForm(props) {
       props.showAlert("text copy to clipboard", "success");
     }
   
-    const [text, setText] = useState('Enter text here');
+    const [text, setText] = useState('');
     
   return (
     <>
@@ -42,7 +42,7 @@ export default function TextForm(props) {
    <h1>{props.heading}</h1>
 <div className="mb-3">
 
-<textarea className="form-control" value={text} onChange={handleonchange}  style={{backgroundColor: props.mode === 'dark'?'#383c40':'white', color: props.mode === 'dark'?'#ffff':'#092c5aff'}} id="mybox" rows="8"></textarea>
+<textarea className="form-control" value={text} onChange={handleonchange} placeholder="Enter text here"  style={{backgroundColor: props.mode === 'dark'?'#383c40':'white', color: props.mode === 'dark'?'#ffff':'#092c5aff'}} id="mybox" rows="8"></textarea>
 </div>
 <button  disabled={text.length === 0} className="btn btn-primary mx-1 my-1" onClick={handleupclick}>Convert to Uppercase</button>
 <button  disabled={text.length === 0} className="btn btn-primary mx-1 my-1" onClick={handleloclick}>Convert to lowercase</button>
